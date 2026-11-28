@@ -1,0 +1,44 @@
+currency,name,region,region_order,bloc,bloc_order
+ARS,Argentine peso,Americas,19,Large emerging markets,23
+AUD,Australian dollar,Asia Pacific,35,Commodity-linked developed,8
+BGN,Bulgarian lev,Europe outside the euro,11,EU members and candidates outside the euro,16
+BRL,Brazilian real,Americas,18,Large emerging markets,18
+CAD,Canadian dollar,Americas,16,Commodity-linked developed,9
+CHF,Swiss franc,Europe outside the euro,2,Safe havens,1
+CNY,Chinese yuan,Asia Pacific,25,Asia managed and pegged,26
+CYP,Cypriot pound,Retired euro adopters,37,Retired euro adopters,37
+CZK,Czech koruna,Europe outside the euro,7,EU members and candidates outside the euro,12
+DKK,Danish krone,Europe outside the euro,3,Other developed,5
+DZD,Algerian dinar,Middle East and Africa,22,Other,36
+GBP,UK pound,Europe outside the euro,1,Other developed,4
+GRD,Greek drachma,Retired euro adopters,39,Retired euro adopters,39
+HKD,Hong Kong dollar,Asia Pacific,26,Asia managed and pegged,27
+HRK,Croatian kuna,Europe outside the euro,12,EU members and candidates outside the euro,17
+HUF,Hungarian forint,Europe outside the euro,9,EU members and candidates outside the euro,14
+IDR,Indonesian rupiah,Asia Pacific,34,Large emerging markets,24
+ILS,Israeli shekel,Middle East and Africa,23,Other,34
+INR,Indian rupee,Asia Pacific,24,Large emerging markets,25
+ISK,Icelandic krona,Europe outside the euro,6,Other developed,7
+JPY,Japanese yen,Asia Pacific,29,Safe havens,2
+KRW,Korean won,Asia Pacific,28,Asia managed and pegged,29
+LTL,Lithuanian litas,Retired euro adopters,40,Retired euro adopters,40
+LVL,Latvian lats,Retired euro adopters,41,Retired euro adopters,41
+MAD,Moroccan dirham,Middle East and Africa,21,Other,35
+MTL,Maltese lira,Retired euro adopters,42,Retired euro adopters,42
+MXN,Mexican peso,Americas,17,Large emerging markets,19
+MYR,Malaysian ringgit,Asia Pacific,32,Asia managed and pegged,32
+NOK,Norwegian krone,Europe outside the euro,4,Commodity-linked developed,11
+NZD,New Zealand dollar,Asia Pacific,36,Commodity-linked developed,10
+PHP,Philippine peso,Asia Pacific,30,Asia managed and pegged,30
+PLN,Polish zloty,Europe outside the euro,8,EU members and candidates outside the euro,13
+RON,Romanian leu,Europe outside the euro,10,EU members and candidates outside the euro,15
+RUB,Russian rouble,Europe outside the euro,13,Large emerging markets,20
+SEK,Swedish krona,Europe outside the euro,5,Other developed,6
+SGD,Singapore dollar,Asia Pacific,33,Asia managed and pegged,33
+SIT,Slovenian tolar,Retired euro adopters,43,Retired euro adopters,43
+SKK,Slovak koruna,Retired euro adopters,44,Retired euro adopters,44
+THB,Thai baht,Asia Pacific,31,Asia managed and pegged,31
+TRY,Turkish lira,Europe outside the euro,14,Large emerging markets,22
+TWD,Taiwan dollar,Asia Pacific,27,Asia managed and pegged,28
+USD,US dollar,Americas,15,Safe havens,3
+ZAR,South African rand,Middle East and Africa,20,Large emerging markets,21
