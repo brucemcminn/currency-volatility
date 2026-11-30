@@ -158,7 +158,8 @@ def build_table(dates, series, flags_spliced):
 
 
 def aggregate(rows, norm_bounds, grain):
-    """Average the daily vol over each month or year. grain is 'month' or 'year'.
+    """Average the daily vol over each week, month or year. grain is 'week', 'month' or 'year'.
+    Weeks start on Monday and are dated by that Monday.
 
     The period date is the first day of the period. n_days is the number of daily
     readings averaged, so a partial current period can be shown as such. vol_log and
@@ -167,7 +168,12 @@ def aggregate(rows, norm_bounds, grain):
     groups = {}
     for r in rows:
         d = r["date"]
-        key_date = dt.date(d.year, d.month, 1) if grain == "month" else dt.date(d.year, 1, 1)
+        if grain == "week":
+            key_date = d - dt.timedelta(days=d.weekday())
+        elif grain == "month":
+            key_date = dt.date(d.year, d.month, 1)
+        else:
+            key_date = dt.date(d.year, 1, 1)
         g = groups.setdefault((key_date, r["currency"], r["window"]), [0.0, 0, 0, 0])
         g[0] += r["vol"]
         g[1] += 1
@@ -271,6 +277,7 @@ def build_from_zip(zip_bytes, source_name, generated_at):
     manifest = make_manifest(dates, series, rows, norm_bounds, source_name, generated_at)
     tables = {
         "fx_vol_daily.csv": rows,
+        "fx_vol_weekly.csv": aggregate(rows, norm_bounds, "week"),
         "fx_vol_monthly.csv": aggregate(rows, norm_bounds, "month"),
         "fx_vol_yearly.csv": aggregate(rows, norm_bounds, "year"),
     }
@@ -420,6 +427,7 @@ def build_rel_from_hist(zip_bytes, backfill_text):
     rows, bounds, info = build_rel_table(dates, series, flags)
     tables = {
         "fx_relvol_daily.csv": rows,
+        "fx_relvol_weekly.csv": aggregate(rows, bounds, "week"),
         "fx_relvol_monthly.csv": aggregate(rows, bounds, "month"),
         "fx_relvol_yearly.csv": aggregate(rows, bounds, "year"),
     }
