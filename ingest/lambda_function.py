@@ -46,6 +46,8 @@ NOTES = [
     "Pegged currencies (median 21-day volatility under 1 percent) and readings at the 0.1 percent floor are left out "
     "when setting that scale, so they do not stretch it; they still plot, at or near zero.",
     "A window is reported only when every daily return in it exists. Missing rows mean no data, not zero.",
+    "vol_own places each reading within its own currency's history at the same window length and grain: 0 is that "
+    "currency's calmest reading, 1 its most turbulent. It is the share of that currency's readings below this one.",
 ]
 
 
@@ -182,16 +184,39 @@ def aggregate(rows, norm_bounds, grain):
     return out
 
 
+def add_own_rank(rows):
+    """vol_own: where each reading sits in its own currency's history at the same window and grain.
+    0 is that currency's calmest reading, 1 its most turbulent. Ties share their average rank."""
+    groups = {}
+    for i, r in enumerate(rows):
+        groups.setdefault((r["currency"], r["window"]), []).append(i)
+    for idx in groups.values():
+        idx.sort(key=lambda i: rows[i]["vol_log"])
+        n = len(idx)
+        k = 0
+        while k < n:
+            j = k
+            while j + 1 < n and rows[idx[j + 1]]["vol_log"] == rows[idx[k]]["vol_log"]:
+                j += 1
+            val = 0.5 if n == 1 else ((k + j) / 2) / (n - 1)
+            for m in range(k, j + 1):
+                rows[idx[m]]["vol_own"] = val
+            k = j + 1
+    return rows
+
+
 def to_csv(rows):
     has_n = bool(rows) and "n_days" in rows[0]
+    has_own = bool(rows) and "vol_own" in rows[0]
     buf = io.StringIO()
     wr = csv.writer(buf, lineterminator="\n")
     wr.writerow(["date", "currency", "window", "vol", "vol_log", "vol_norm"]
-                + (["n_days"] if has_n else []) + ["spliced", "administered"])
+                + (["n_days"] if has_n else []) + ["spliced", "administered"] + (["vol_own"] if has_own else []))
     for r in rows:
         wr.writerow([r["date"].isoformat(), r["currency"], r["window"], f"{r['vol']:.6f}",
                      f"{r['vol_log']:.4f}", f"{r['vol_norm']:.4f}"]
-                    + ([r["n_days"]] if has_n else []) + [r["spliced"], r["administered"]])
+                    + ([r["n_days"]] if has_n else []) + [r["spliced"], r["administered"]]
+                    + ([f"{r['vol_own']:.4f}"] if has_own else []))
     return buf.getvalue()
 
 
@@ -249,6 +274,8 @@ def build_from_zip(zip_bytes, source_name, generated_at):
         "fx_vol_monthly.csv": aggregate(rows, norm_bounds, "month"),
         "fx_vol_yearly.csv": aggregate(rows, norm_bounds, "year"),
     }
+    for t in tables.values():
+        add_own_rank(t)
     manifest["files"] = {name: {"rows": len(t)} for name, t in tables.items()}
     return tables, manifest
 
@@ -396,6 +423,8 @@ def build_rel_from_hist(zip_bytes, backfill_text):
         "fx_relvol_monthly.csv": aggregate(rows, bounds, "month"),
         "fx_relvol_yearly.csv": aggregate(rows, bounds, "year"),
     }
+    for t in tables.values():
+        add_own_rank(t)
     section = {
         "currencies": sorted(set(r["currency"] for r in tables["fx_relvol_yearly.csv"])),
         "table_rows": len(rows),
