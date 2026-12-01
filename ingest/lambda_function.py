@@ -459,6 +459,87 @@ def validate_rel(section, previous):
         raise ValueError("; ".join(problems))
 
 
+# ---------------------------------------------------------------------------
+# Country map tables: one row per country and period, for maps
+# ---------------------------------------------------------------------------
+
+MAP_WINDOW = 21
+# Euro area members and the month each adopted the euro. Before that month a country uses its own currency's row
+# (where the ECB published one); from that month on it uses the euro's row from the relative tables.
+EURO_AREA = {
+    "Austria": ("AT", "1999-01-01"), "Belgium": ("BE", "1999-01-01"), "Finland": ("FI", "1999-01-01"),
+    "France": ("FR", "1999-01-01"), "Germany": ("DE", "1999-01-01"), "Ireland": ("IE", "1999-01-01"),
+    "Italy": ("IT", "1999-01-01"), "Luxembourg": ("LU", "1999-01-01"), "Netherlands": ("NL", "1999-01-01"),
+    "Portugal": ("PT", "1999-01-01"), "Spain": ("ES", "1999-01-01"), "Greece": ("GR", "2001-01-01"),
+    "Slovenia": ("SI", "2007-01-01"), "Cyprus": ("CY", "2008-01-01"), "Malta": ("MT", "2008-01-01"),
+    "Slovakia": ("SK", "2009-01-01"), "Estonia": ("EE", "2011-01-01"), "Latvia": ("LV", "2014-01-01"),
+    "Lithuania": ("LT", "2015-01-01"), "Croatia": ("HR", "2023-01-01"), "Bulgaria": ("BG", "2026-01-01"),
+}
+MAP_NOTES = [
+    "fx_map_* files have one row per country and period, using the 21-day window of the fx_relvol_* tables. "
+    "A country uses its own currency's row. Euro area members use the euro's row from the month they adopted the "
+    "euro, and their own currency's row before that where the ECB published one.",
+]
+
+
+def parse_currency_map(text):
+    """currency_map.csv -> {currency: (country, iso2)}"""
+    rdr = csv.DictReader(io.StringIO(text))
+    return {r["currency"]: (r["country"], r["iso2"]) for r in rdr if r.get("country") and r["currency"] != "EUR"}
+
+
+def build_map_table(rows, cmap):
+    """rows: an aggregated fx_relvol table (week or month). Returns country rows sorted by date and country."""
+    by_key = {}
+    dates = set()
+    for r in rows:
+        if r["window"] == MAP_WINDOW:
+            by_key[(r["currency"], r["date"])] = r
+            dates.add(r["date"])
+    out = []
+    countries = {}
+    for cur, (country, iso2) in cmap.items():
+        countries[country] = (iso2, cur)
+    for country, (iso2, joined) in EURO_AREA.items():
+        countries.setdefault(country, (iso2, None))
+    for d in sorted(dates):
+        for country, (iso2, own) in countries.items():
+            r = by_key.get((own, d)) if own else None
+            use = own
+            if r is None and country in EURO_AREA and d >= dt.date.fromisoformat(EURO_AREA[country][1]):
+                r, use = by_key.get(("EUR", d)), "EUR"
+            if r is None:
+                continue
+            out.append({"date": d, "country": country, "iso2": iso2, "currency": use,
+                        "vol": r["vol"], "vol_own": r["vol_own"], "spliced": r["spliced"]})
+    out.sort(key=lambda x: (x["date"], x["country"]))
+    return out
+
+
+def map_to_csv(rows):
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["date", "country", "iso2", "currency", "vol", "vol_own", "spliced"])
+    for r in rows:
+        w.writerow([r["date"].isoformat(), r["country"], r["iso2"], r["currency"], f"{r['vol']:.6f}",
+                    f"{r['vol_own']:.4f}", r["spliced"]])
+    return buf.getvalue()
+
+
+def build_map_tables(rel_tables, currency_map_text):
+    cmap = parse_currency_map(currency_map_text)
+    tables = {
+        "fx_map_weekly.csv": build_map_table(rel_tables["fx_relvol_weekly.csv"], cmap),
+        "fx_map_monthly.csv": build_map_table(rel_tables["fx_relvol_monthly.csv"], cmap),
+    }
+    section = {"window": MAP_WINDOW, "countries": sorted({r["country"] for r in tables["fx_map_monthly.csv"]}),
+               "files": {n: {"rows": len(t)} for n, t in tables.items()}, "notes": MAP_NOTES}
+    if len(section["countries"]) < 50 or len(tables["fx_map_monthly.csv"]) < 10_000:
+        raise ValueError(f"map tables too small: {len(section['countries'])} countries, "
+                         f"{len(tables['fx_map_monthly.csv'])} monthly rows")
+    return tables, section
+
+
 
 
 # ---------------------------------------------------------------------------
@@ -476,6 +557,7 @@ PREFIX = os.environ.get("PREFIX", "fx/")
 SOURCE_URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
 CACHE_CONTROL = "public, max-age=300"
 BACKFILL_KEY = "backfill/euro_crosses_fred.csv"
+CURRENCY_MAP_KEY = "currency_map.csv"
 s3 = boto3.client("s3")
 
 
@@ -520,6 +602,15 @@ def lambda_handler(event, context):
     backfill_text = s3.get_object(Bucket=BUCKET, Key=PREFIX + BACKFILL_KEY)["Body"].read().decode("utf-8")
     rel_tables, rel_section = build_rel_from_hist(raw, backfill_text)
     validate_rel(rel_section, previous)
+    # Country tables for maps, from the weekly and monthly relative tables and the currency map.
+    cmap_text = s3.get_object(Bucket=BUCKET, Key=PREFIX + CURRENCY_MAP_KEY)["Body"].read().decode("utf-8")
+    map_tables, map_section = build_map_tables(rel_tables, cmap_text)
+    for name, rows in map_tables.items():
+        text = map_to_csv(rows).encode("utf-8")
+        bodies[name] = gzip.compress(text, 6)
+        map_section["files"][name].update(bytes=len(text), gzip_bytes=len(bodies[name]))
+    del map_tables
+    manifest["map"] = map_section
     for name, rows in rel_tables.items():
         text = to_csv(rows).encode("utf-8")
         bodies[name] = gzip.compress(text, 6)
