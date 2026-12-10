@@ -1,0 +1,24 @@
+{
+  "name": "data542 FX",
+  "dataColors": ["#ff7a3d", "#ffd166", "#c2415a", "#7a3b6e", "#6ec3c9", "#3a3f5c", "#9aa7b4", "#e6edf3"],
+  "background": "#0b0f14",
+  "foreground": "#e6edf3",
+  "tableAccent": "#ff7a3d",
+  "minimum": "#1b2733",
+  "center": "#c2415a",
+  "maximum": "#ffd166",
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#0b0f14" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#0b0f14" } }, "transparency": 0 }]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#121a23" } }, "transparency": 0 }],
+        "title": [{ "fontColor": { "solid": { "color": "#e6edf3" } } }]
+      }
+    }
+  }
+}

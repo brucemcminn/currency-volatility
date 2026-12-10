@@ -1,0 +1,37 @@
+PAGE 1
+Title: Does volatility travel?
+Subtitle: Each country is colored by how turbulent its currency was that month, compared with its own history since 1999. Press play to run through the months, or pause and drag to any month.
+
+PAGE 2
+Title: Week by week
+Subtitle: The same map one week at a time. Pick a period with the date slider, then press play. September 2008 to March 2009 is a good place to start.
+
+PAGE 3
+Title: One currency at a time
+Subtitle: Pick a currency to see its volatility in every month since 1999. Darker cells are more turbulent months.
+
+PAGE 4
+Title: How to read this
+
+What the colors mean
+Each currency is measured against all the other currencies together, so a move in the euro alone does not color the map. Each reading is then ranked against that currency's own history. Bright yellow marks one of its most turbulent months since 1999, and dark blue-gray one of its calmest. The colors compare each currency only with its own past.
+
+Volatility here is the annualized standard deviation of daily changes over the past 21 trading days, about one month. Month and week values are the average of the daily readings in that period.
+
+Countries that use the euro take the euro's color from the month they joined. Before that they show their own currency where the ECB published a rate. Gray countries have no rate for that period.
+
+What the test found
+From 2009 on, currencies in the same economic group, such as emerging markets, commodity exporters, or safe havens, were unusually turbulent in the same months more often than chance would produce. Neighbors on the same continent also moved together, and their economic groups explain that. Once the group is accounted for, the continent adds nothing.
+
+Most month-to-month movement belongs to each country on its own. In major crises, such as autumn 2008 and March 2020, nearly every currency turns turbulent at once.
+
+The test compared how much of each month's pattern the real groups explain with 300 random reshufflings of the group labels.
+
+About the data
+Rates are the European Central Bank's daily euro reference rates, rebuilt every morning. The Chinese yuan, Thai baht, Malaysian ringgit, Mexican peso, Brazilian real, and Indian rupee are filled in from the Federal Reserve's H.10 release for the years before the ECB published them. The two sources set their rates at different times of day.
+
+Romania and Turkey redenominated their currencies in 2005, at 10,000 old lei to 1 new leu and 1,000,000 old lira to 1 new lira. The old rates are divided by those amounts and joined to the new ones, so each country has one continuous series.
+
+From 6 October to 9 December 2008 Iceland's published krona rate was set administratively, so those readings reflect policy decisions rather than market trading. The ECB published no krona rate from 10 December 2008 to 31 January 2018, during Iceland's capital controls.
+
+The ECB suspended its rouble rate after 1 March 2022, so Russia has no color after that. Greece has no color before 2001 because the ECB file has no drachma rate.

@@ -1,0 +1,18 @@
+# Outputs that the scripts rebuild
+*.mp4
+video/out_*/
+video/posters/
+prepare/fx_volatility.csv
+prepare/fx-data.js
+
+# Power BI files stay out of git
+*.pbix
+
+# Local clutter
+.DS_Store
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+*.pem

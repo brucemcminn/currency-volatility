@@ -1,0 +1,46 @@
+currency,currency_name,region,region_order,bloc,bloc_order,country,iso2
+ARS,Argentine peso,Americas,19,Emerging markets,23,Argentina,AR
+AUD,Australian dollar,Asia and Pacific,35,Commodity currencies,8,Australia,AU
+BGN,Bulgarian lev,Europe,11,Central and eastern Europe,16,Bulgaria,BG
+BRL,Brazilian real,Americas,18,Emerging markets,18,Brazil,BR
+CAD,Canadian dollar,Americas,16,Commodity currencies,9,Canada,CA
+CHF,Swiss franc,Europe,2,Safe havens,1,Switzerland,CH
+CNY,Chinese yuan,Asia and Pacific,25,Asia,26,China,CN
+CYP,Cypriot pound,Retired euro entrants,37,Retired euro entrants,37,Cyprus,CY
+CZK,Czech koruna,Europe,7,Central and eastern Europe,12,Czechia,CZ
+DKK,Danish krone,Europe,3,UK and Nordics,5,Denmark,DK
+DZD,Algerian dinar,Africa and Middle East,22,Middle East and North Africa,36,Algeria,DZ
+EEK,Estonian kroon,Retired euro entrants,38,Retired euro entrants,38,Estonia,EE
+EUR,Euro,Europe,0,Euro area,0,Euro area,EU
+GBP,UK pound,Europe,1,UK and Nordics,4,United Kingdom,GB
+GRD,Greek drachma,Retired euro entrants,39,Retired euro entrants,39,Greece,GR
+HKD,Hong Kong dollar,Asia and Pacific,26,Asia,27,Hong Kong,HK
+HRK,Croatian kuna,Europe,12,Central and eastern Europe,17,Croatia,HR
+HUF,Hungarian forint,Europe,9,Central and eastern Europe,14,Hungary,HU
+IDR,Indonesian rupiah,Asia and Pacific,34,Emerging markets,24,Indonesia,ID
+ILS,Israeli shekel,Africa and Middle East,23,Middle East and North Africa,34,Israel,IL
+INR,Indian rupee,Asia and Pacific,24,Emerging markets,25,India,IN
+ISK,Icelandic krona,Europe,6,UK and Nordics,7,Iceland,IS
+JPY,Japanese yen,Asia and Pacific,29,Safe havens,2,Japan,JP
+KRW,Korean won,Asia and Pacific,28,Asia,29,South Korea,KR
+LTL,Lithuanian litas,Retired euro entrants,40,Retired euro entrants,40,Lithuania,LT
+LVL,Latvian lats,Retired euro entrants,41,Retired euro entrants,41,Latvia,LV
+MAD,Moroccan dirham,Africa and Middle East,21,Middle East and North Africa,35,Morocco,MA
+MTL,Maltese lira,Retired euro entrants,42,Retired euro entrants,42,Malta,MT
+MXN,Mexican peso,Americas,17,Emerging markets,19,Mexico,MX
+MYR,Malaysian ringgit,Asia and Pacific,32,Asia,32,Malaysia,MY
+NOK,Norwegian krone,Europe,4,Commodity currencies,11,Norway,NO
+NZD,New Zealand dollar,Asia and Pacific,36,Commodity currencies,10,New Zealand,NZ
+PHP,Philippine peso,Asia and Pacific,30,Asia,30,Philippines,PH
+PLN,Polish zloty,Europe,8,Central and eastern Europe,13,Poland,PL
+RON,Romanian leu,Europe,10,Central and eastern Europe,15,Romania,RO
+RUB,Russian rouble,Europe,13,Emerging markets,20,Russia,RU
+SEK,Swedish krona,Europe,5,UK and Nordics,6,Sweden,SE
+SGD,Singapore dollar,Asia and Pacific,33,Asia,33,Singapore,SG
+SIT,Slovenian tolar,Retired euro entrants,43,Retired euro entrants,43,Slovenia,SI
+SKK,Slovak koruna,Retired euro entrants,44,Retired euro entrants,44,Slovakia,SK
+THB,Thai baht,Asia and Pacific,31,Asia,31,Thailand,TH
+TRY,Turkish lira,Europe,14,Emerging markets,22,Turkey,TR
+TWD,Taiwan dollar,Asia and Pacific,27,Asia,28,Taiwan,TW
+USD,US dollar,Americas,15,Safe havens,3,United States,US
+ZAR,South African rand,Africa and Middle East,20,Emerging markets,21,South Africa,ZA
