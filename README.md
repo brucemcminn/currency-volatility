@@ -24,6 +24,7 @@ Code and reference data for the currency volatility project on data542.com. A da
 | `video/` | Scripts for the explainer and map videos on the forex page. See `video/README.md`. |
 | `powerbi/` | The report theme, the page text, and the world map shapes used by the Power BI report. |
 | `prepare/` | `fx_prepare.py`, the first offline version of the build (Nov 28, 2026), before it moved into the Lambda. |
+| `notebook-2022/` | The original 2022 notebook, The Euro on Forex, and the files it needs to run. |
 
 The Power BI file itself (`Currency Volatility, Does It Travel.pbix`) is not in the repo.
 
