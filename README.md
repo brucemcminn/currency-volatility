@@ -19,7 +19,7 @@ Code and reference data for the currency volatility project on data542.com. A da
 
 | Folder | What's in it |
 | --- | --- |
-| `ingest/` | `lambda_function.py`, the `fx-ingest` Lambda. It uses only the standard library and boto3, so it deploys as a single file. |
+| `pipeline/` | `lambda_function.py`, the `fx-ingest` Lambda. It uses only the standard library and boto3, so it deploys as a single file. |
 | `reference/` | The two files the Lambda reads from S3. `currency_map.csv` lives at `fx/currency_map.csv`, and `euro_crosses_fred.csv` lives at `fx/backfill/euro_crosses_fred.csv`. |
 | `video/` | Scripts for the explainer and map videos on the forex page. See `video/README.md`. |
 | `powerbi/` | The report theme, the page text, and the world map shapes used by the Power BI report. |
@@ -42,7 +42,7 @@ Volatility is the annualized standard deviation of daily log returns over rollin
 
 ## Deploying a change to the Lambda
 
-1. Zip `ingest/lambda_function.py` so the file sits at the top level of the zip.
+1. Zip `pipeline/lambda_function.py` so the file sits at the top level of the zip.
 2. In the Lambda console, open `fx-ingest` and choose **Upload from > .zip file**.
 3. The function reads two environment variables, `BUCKET` (default `data542-lake`) and `PREFIX` (default `fx/`).
 
